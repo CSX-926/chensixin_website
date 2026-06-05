@@ -1,100 +1,79 @@
 import { motion } from 'framer-motion'
+import { useLang } from '@/i18n'
+import { skillGroups } from '@/data/skills'
 
 const SkillsSection = () => {
+  const { t, tl } = useLang()
+
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3
-      }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
   }
-
   const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6
-      }
-    }
+    hidden: { y: 24, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
   }
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-background">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="bg-gray-50 rounded-3xl shadow-xl p-8 sm:p-12 lg:p-16"
+          viewport={{ once: true, amount: 0.15 }}
         >
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="space-y-8">
-              <motion.div variants={itemVariants}>
-                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
-                  Building high-performance systems with modern architecture
-                </h2>
-              </motion.div>
+          <motion.div variants={itemVariants} className="max-w-3xl mb-16">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-5">
+              {t('skills.eyebrow')}
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.05] tracking-tight">
+              {t('skills.title')}
+            </h2>
+          </motion.div>
 
-              <motion.div variants={itemVariants} className="space-y-6">
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Current Focus</h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full"></span>
-                      iOS app development and optimization
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full"></span>
-                      Distributed backend systems
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-blue-400 rounded-full"></span>
-                      High-concurrency system design
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="bg-gradient-to-r from-blue-50 to-sky-50 p-6 rounded-xl border border-blue-100">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                    <span className="text-blue-500">Exploring</span>
-                  </h3>
-                  <div className="flex flex-wrap gap-3">
-                    <span className="bg-black text-white px-4 py-2 rounded-full text-sm font-medium">
-                      AI Integration
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {skillGroups.map((group, gi) => (
+              <motion.div
+                key={group.id}
+                variants={itemVariants}
+                className="bg-card border border-border rounded-xl p-7 lg:p-8"
+              >
+                <div className="flex items-baseline gap-3 mb-6 pb-5 border-b border-border">
+                  <span className="font-mono text-xs text-primary tabular-nums">
+                    {String(gi + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-serif text-2xl font-semibold text-foreground">{tl(group.title)}</h3>
+                  {group.note && (
+                    <span
+                      className="ml-auto font-mono text-[10px] uppercase tracking-wider text-accent-foreground bg-accent px-2 py-1 rounded"
+                      title={tl(group.note)}
+                    >
+                      {tl(group.note)}
                     </span>
-                    <span className="bg-blue-300 text-white px-4 py-2 rounded-full text-sm font-medium">
-                      Advanced System Design
-                    </span>
-                  </div>
-                  <p className="text-gray-600 mt-3 text-sm">
-                    Continuously exploring emerging technologies and architectural patterns to build better, more efficient systems.
-                  </p>
+                  )}
                 </div>
-              </motion.div>
-            </div>
 
-            {/* Right Content - Character Illustration */}
-            <motion.div variants={itemVariants} className="flex justify-center lg:justify-end">
-              <div className="relative">
-                <img 
-                  src="/system-architecture.jpg" 
-                  alt="System Architecture" 
-                  className="w-96 h-96 object-cover rounded-2xl shadow-2xl"
-                />
-                <div className="absolute -top-4 -right-4 w-16 h-16 bg-blue-300 rounded-full flex items-center justify-center shadow-lg">
-                  <span className="text-white text-2xl">👍</span>
-                </div>
-                <div className="absolute -bottom-4 -left-4 w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center shadow-lg">
-                  <span className="text-white text-lg">⚡</span>
-                </div>
-              </div>
-            </motion.div>
+                <ul className="space-y-5">
+                  {group.skills.map((skill, i) => (
+                    <li
+                      key={i}
+                      className={`group/item ${
+                        skill.placeholder ? 'border-l-2 border-dashed border-primary/40 pl-4' : ''
+                      }`}
+                    >
+                      <div className="flex items-baseline gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary translate-y-[-2px] shrink-0" aria-hidden />
+                        <h4 className="font-medium text-foreground">{tl(skill.name)}</h4>
+                      </div>
+                      <p className="mt-1.5 ml-3.5 text-sm text-muted-foreground leading-relaxed">
+                        {tl(skill.desc)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
@@ -103,4 +82,3 @@ const SkillsSection = () => {
 }
 
 export default SkillsSection
-

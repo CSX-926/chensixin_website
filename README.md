@@ -7,6 +7,62 @@ Pure React + Tailwind template with shadcn/ui baked in. **Use this README as the
 
 ---
 
+## 🧭 Personal Site — Content & Configuration Guide
+
+Content is **data-driven**: edit the files below to change copy, not the components.
+
+### Where things live
+
+```
+client/src/
+  config/site.config.ts   ← feature flags & section order
+  data/
+    profile.ts            ← name, positioning, tagline, about copy, email, socials
+    skills.ts             ← multi-domain skill groups
+    projects.ts           ← project list (problem / approach / role)
+    experience.ts         ← timeline entries + headline stats
+    types.ts              ← shared types (Localized<T>, etc.)
+  i18n/
+    en.json / zh.json     ← UI-shell strings (nav, buttons, section titles)
+    LanguageProvider.tsx  ← context, useLang() hook
+```
+
+### Editing content
+
+- **Structured content** (`projects`, `skills`, `experience`, `profile`) is bilingual inline: each field is `{ en: "...", zh: "..." }`. Edit both languages in one place.
+- **UI shell text** (nav, buttons, labels) lives in `i18n/en.json` + `zh.json` under matching keys, read via `t("contact.send")`.
+- Placeholders awaiting real input are marked `【fill in】` / `【请填写】` and visually flagged (dashed amber borders, `placeholder` chips). Items with `placeholder: true` in `skills.ts` / `projects.ts` are **not** real claims — replace them.
+
+### Feature flags (`config/site.config.ts`)
+
+| Flag | Default | Effect |
+|---|---|---|
+| `defaultLanguage` | `'en'` | Language on first visit (then remembered in `localStorage`). |
+| `showResumeDownload` | `false` | When `false`, **no** resume UI renders anywhere. Set `true` and confirm `resumeUrl`. |
+| `resumeUrl` | `/CHENSIXIN_Resume.pdf` | Used only when the flag is on. |
+| `sectionsOrder` | hero…contact | Render order of home sections — reorder or remove freely. |
+
+### Languages (i18n)
+
+- Default is English; a visitor's choice is stored in `localStorage` under `lang`.
+- The **EN / 中** toggle lives in the floating bottom nav and switches the whole site (shell + structured content).
+- To add a third language: extend the `Lang` union in `data/types.ts`, add a `xx.json`, register it in `LanguageProvider.tsx`, and provide that key in every `Localized` value.
+
+### Run & deploy
+
+```bash
+pnpm install
+pnpm dev      # local dev (Vite)
+pnpm check    # typecheck (tsc --noEmit)
+pnpm build    # production build
+```
+
+### Design direction
+
+Direction **A · Editorial / Charcoal** (see `personal-site-refactor-prompt.md` §9). Fonts load in `client/index.html` (Cormorant Garamond / Inter / JetBrains Mono / Noto Sans SC) and map to `--font-serif|sans|mono` tokens in `client/src/index.css`. The current visual baseline is light; the full charcoal palette can be applied by editing the CSS tokens.
+
+---
+
 ## 🤖 AI Development Guide
 
 ### Stack Overview

@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "thinking": "方法",
+    "skills": "技能",
+    "projects": "项目",
+    "experience": "经历",
+    "contact": "联系"
+  },
+  "hero": {
+    "greeting": "你好，我是",
+    "interests": "关注与感兴趣的领域",
+    "ctaContact": "联系我",
+    "ctaProjects": "查看项目"
+  },
+  "about": {
+    "eyebrow": "关于我",
+    "basedIn": "当前所在地",
+    "studyingAt": "毕业于",
+    "philosophyLabel": "理念"
+  },
+  "thinking": {
+    "eyebrow": "我如何构建",
+    "title": "我如何思考技术",
+    "subtitle": "从业务到杠杆——无论是分布式 C++、生产级 iOS 功能，还是多智能体系统，都是同一套循环。",
+    "perspectivesLabel": "我的观点"
+  },
+  "skills": {
+    "eyebrow": "能力",
+    "title": "技术栈图谱"
+  },
+  "projects": {
+    "eyebrow": "项目",
+    "title": "精选作品",
+    "problem": "技术难点",
+    "approach": "解决方案",
+    "role": "我的角色与结果",
+    "stack": "技术栈",
+    "viewOnGithub": "在 GitHub 查看",
+    "prev": "上一个项目",
+    "next": "下一个项目"
+  },
+  "experience": {
+    "eyebrow": "经历",
+    "title": "我的轨迹"
+  },
+  "offers": {
+    "eyebrow": "招聘认可",
+    "title": "Offer 记录",
+    "subtitle": "实习季与校招季收到的 Offer。",
+    "intern": "实习",
+    "campus": "校招"
+  },
+  "contact": {
+    "eyebrow": "联系",
+    "title": "聊一聊",
+    "subtitle": "有想法或合作机会？我很乐意听到你的声音——我会在 24 小时内回复。",
+    "name": "姓名",
+    "namePlaceholder": "您的姓名",
+    "email": "邮箱",
+    "emailPlaceholder": "您的邮箱地址",
+    "subject": "主题",
+    "subjectPlaceholder": "消息主题",
+    "message": "消息",
+    "messagePlaceholder": "请输入您的消息...",
+    "send": "发送消息",
+    "sending": "发送中...",
+    "sent": "消息已发送！",
+    "sentNote": "感谢您的联系，我会尽快回复您。",
+    "errorRequired": "请填写所有字段",
+    "errorSend": "发送失败",
+    "copyEmail": "复制邮箱",
+    "copied": "已复制！"
+  },
+  "resume": {
+    "download": "下载简历"
+  },
+  "footer": {
+    "backToTop": "回到顶部"
+  },
+  "common": {
+    "language": "语言"
+  }
+}
