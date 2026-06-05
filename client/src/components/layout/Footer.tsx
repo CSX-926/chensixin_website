@@ -1,105 +1,74 @@
 import { motion } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons'
-import { faLinkedin, faFacebook, faXTwitter } from '@fortawesome/free-brands-svg-icons'
+import { faGithub } from '@fortawesome/free-brands-svg-icons'
+import { useLang } from '@/i18n'
+import { profile } from '@/data/profile'
+
+const navLinks = [
+  { labelKey: 'nav.home', href: '#home' },
+  { labelKey: 'nav.about', href: '#about' },
+  { labelKey: 'nav.projects', href: '#projects' },
+  { labelKey: 'nav.contact', href: '#contact' },
+] as const
 
 const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const { t, tl } = useLang()
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const menuLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Works', href: '#projects' },
-  ]
-
-  const socialLinks = [
-    { name: 'LinkedIn', icon: faLinkedin, href: 'https://www.linkedin.com/' },
-    { name: 'Facebook', icon: faFacebook, href: 'https://www.facebook.com/' },
-    { name: 'X', icon: faXTwitter, href: 'https://x.com/' }
-  ]
-
-  const exploreLinks = [
-    { name: 'Blog', href: '#' },
-    { name: 'Resources', href: '#' },
-    { name: 'Contact', href: '#contact' }
-  ]
-
   return (
-    <footer className="bg-white border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
-          {/* Character and Intro */}
+    <footer className="bg-card border-t border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-10">
           <div className="col-span-2 md:col-span-1">
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-blue-100 flex items-center justify-center mb-4 overflow-hidden">
-                <img 
-                  src="/avatar-animated-girl.png" 
-                  alt="CHENSIXIN" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2 text-lg sm:text-xl">Hi, I'm CHENSIXIN</h3>
-              <p className="text-gray-600 text-sm sm:text-base">
-                iOS & Backend Developer
-              </p>
-            </div>
+            <h3 className="font-serif text-2xl font-semibold text-foreground mb-2">{tl(profile.name)}</h3>
+            <p className="text-sm text-muted-foreground">{tl(profile.location)}</p>
+            <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
+              {tl(profile.tagline)}
+            </p>
           </div>
 
-          {/* Menu */}
-          <div className="text-center md:text-left">
-            <h4 className="font-semibold text-gray-900 mb-4 text-base sm:text-lg">CSX</h4>
-            <ul className="space-y-2 sm:space-y-3">
-              {menuLinks.map((link) => (
-                <li key={link.name}>
+          <div>
+            <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-4">
+              {t('nav.home')}
+            </h4>
+            <ul className="space-y-2.5">
+              {navLinks.map((link) => (
+                <li key={link.labelKey}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 text-sm sm:text-base"
+                    className="text-sm text-foreground hover:text-primary transition-colors"
                   >
-                    {link.name}
+                    {t(link.labelKey)}
                   </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Follow */}
-          <div className="text-center md:text-left">
-            <h4 className="font-semibold text-gray-900 mb-4 text-base sm:text-lg">Follow</h4>
-            <ul className="space-y-2 sm:space-y-3">
-              {socialLinks.map((link) => (
-                <li key={link.name}>
+          <div>
+            <h4 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-4">
+              {t('nav.contact')}
+            </h4>
+            <ul className="space-y-2.5">
+              <li>
+                <a href={`mailto:${profile.email}`} className="text-sm text-foreground hover:text-primary transition-colors break-all">
+                  {profile.email}
+                </a>
+              </li>
+              {profile.socials.map((social) => (
+                <li key={social.label}>
                   <a
-                    href={link.href}
-                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 text-sm sm:text-base flex items-center justify-center md:justify-start gap-2"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-foreground hover:text-primary transition-colors inline-flex items-center gap-2"
                   >
-                    <FontAwesomeIcon icon={link.icon} className="w-4 h-4" />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Explore */}
-          <div className="col-span-2 md:col-span-1 text-center md:text-left">
-            <h4 className="font-semibold text-gray-900 mb-4 text-base sm:text-lg">Explore</h4>
-            <ul className="space-y-2 sm:space-y-3">
-              {exploreLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-gray-600 hover:text-blue-600 transition-colors duration-200 text-sm sm:text-base"
-                  >
-                    {link.name}
+                    <FontAwesomeIcon icon={faGithub} className="w-4 h-4" />
+                    {social.label}
                   </a>
                 </li>
               ))}
@@ -107,20 +76,18 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="border-t border-gray-100 mt-6 sm:mt-8 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm sm:text-base text-center sm:text-left">
-            © 2025, CHENSIXIN (jinsaheun / chris)
+        <div className="border-t border-border mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-muted-foreground font-mono">
+            © {new Date().getFullYear()} {tl(profile.name)} · {profile.aka.join(' / ')}
           </p>
-          
           <motion.button
-            onClick={scrollToTop}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium items-center gap-2 transition-colors duration-200 flex"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
           >
-            Back to Top
-            <FontAwesomeIcon icon={faArrowUp} className="w-4 h-4" />
+            {t('footer.backToTop')}
+            <FontAwesomeIcon icon={faArrowUp} className="w-3.5 h-3.5" />
           </motion.button>
         </div>
       </div>
@@ -129,4 +96,3 @@ const Footer = () => {
 }
 
 export default Footer
-
