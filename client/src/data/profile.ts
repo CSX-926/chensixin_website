@@ -29,7 +29,7 @@ export const profile = {
     zh: "在 AI 时代持续行动，以业务洞察寻找价值，用工程能力与 AI 放大产出。",
   } as Localized,
 
-  location: { en: "Chengdu, China", zh: "中国 · 成都" } as Localized,
+  location: { en: "China", zh: "中国" } as Localized,
   avatar: "/avatar-animated-girl.png",
 
   email: "jinsaheun0926@outlook.com",

@@ -82,12 +82,6 @@ const AboutSection = () => {
             </motion.figure>
 
             <motion.dl variants={itemVariants} className="divide-y divide-border border-t border-b border-border">
-              <div className="flex items-baseline justify-between gap-4 py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground shrink-0">
-                  {t('about.basedIn')}
-                </dt>
-                <dd className="text-sm font-medium text-foreground text-right">{tl(profile.location)}</dd>
-              </div>
               {education && (
                 <div className="flex items-baseline justify-between gap-4 py-4">
                   <dt className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground shrink-0">
